@@ -1,0 +1,99 @@
+/* A11y Cat - Accessibility Styles */
+
+/* Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 999999;
+}
+
+.skip-to-main:focus {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    padding: 1rem 1.5rem;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Add visible focus indicator for keyboard-only users */
+*:focus-visible {
+    outline: 3px solid #0066CC !important;
+    outline-offset: 2px !important;
+}
+
+/* Keyboard accessibility for dropdowns */
+#top-menu .menu-item-has-children:focus-within > .sub-menu {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Also handle nested dropdowns */
+#top-menu .menu-item-has-children:focus-within .menu-item-has-children:focus-within > .sub-menu {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Remove placeholder nav items from keyboard navigation AND mouse clicks */
+#top-menu a[href="#"] {
+    cursor: default;
+}
+
+/* Hide Gravity Forms titles (and select labels) visually but keep for screen readers
+   (requires setting title=true in the shortcode or adding the .sr-field-label class to a field in the form) */
+.gform_wrapper .gform_heading,
+.gform_wrapper .gform_title,
+.sr-field-label legend {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* BETA: screen reader only headers - Divi builder view */
+.et-fb-root-ancestor .sr-builder {
+    position: static !important;
+    display: flex !important;
+    align-items: center;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin-top: 5px;
+    margin-bottom: 5px !important;
+    overflow: visible !important;
+    clip: auto !important;
+    background: #be185d !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+    flex-shrink: 0 !important;
+}
+
+.et-fb-root-ancestor .sr-builder * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+
+.et-fb-root-ancestor .sr-builder::before {
+    content: "\01F50A";
+    font-size: 14px;
+}
+
+/* Non-editor view override (Divi interfering with its own .sr-only styles) */
+html:not(.et-fb-root-ancestor) .sr-only.et_pb_module {
+    position: absolute !important;
+}
